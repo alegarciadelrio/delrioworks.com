@@ -99,7 +99,6 @@
 
      <!-- HOME -->
      <section id="home" data-stellar-background-ratio="0.5">
-          <div class="overlay"></div>
           <div class="container">
                <div class="row">
 
@@ -135,9 +134,9 @@
                               <li class="active"><a href="#tab01" aria-controls="tab01" role="tab"
                                         data-toggle="tab">{{services_tab_cloud}}</a></li>
 
-                              <li><a href="#tab02" aria-controls="tab02" role="tab" data-toggle="tab">{{services_tab_devops}}</a></li>
+                              <li><a href="#tab02" aria-controls="tab02" role="tab" data-toggle="tab">{{services_tab_network}}</a></li>
 
-                              <li><a href="#tab03" aria-controls="tab03" role="tab" data-toggle="tab">{{services_tab_network}}</a></li>
+                              <li><a href="#tab03" aria-controls="tab03" role="tab" data-toggle="tab">{{services_tab_storage}}</a></li>
                          </ul>
 
                          <div class="tab-content">
@@ -154,27 +153,27 @@
 
                               <div class="tab-pane" id="tab02" role="tabpanel">
                                    <div class="tab-pane-item">
-                                        <h2>{{svc_iac_title}}</h2>
-                                        <p>{{svc_iac_text}}</p>
+                                        <h2>{{svc_mikrotik_title}}</h2>
+                                        <p>{{svc_mikrotik_text}}</p>
                                    </div>
                                    <div class="tab-pane-item">
-                                        <h2>{{svc_cicd_title}}</h2>
-                                        <p>{{svc_cicd_text}}</p>
+                                        <h2>{{svc_unifi_title}}</h2>
+                                        <p>{{svc_unifi_text}}</p>
+                                   </div>
+                                   <div class="tab-pane-item">
+                                        <h2>{{svc_monitoring_title}}</h2>
+                                        <p>{{svc_monitoring_text}}</p>
                                    </div>
                               </div>
 
                               <div class="tab-pane" id="tab03" role="tabpanel">
                                    <div class="tab-pane-item">
-                                        <h2>{{svc_network_title}}</h2>
-                                        <p>{{svc_network_text}}</p>
+                                        <h2>{{svc_storage_title}}</h2>
+                                        <p>{{svc_storage_text}}</p>
                                    </div>
                                    <div class="tab-pane-item">
-                                        <h2>{{svc_security_title}}</h2>
-                                        <p>{{svc_security_text}}</p>
-                                   </div>
-                                   <div class="tab-pane-item">
-                                        <h2>{{svc_monitoring_title}}</h2>
-                                        <p>{{svc_monitoring_text}}</p>
+                                        <h2>{{svc_offsite_title}}</h2>
+                                        <p>{{svc_offsite_text}}</p>
                                    </div>
                               </div>
 
@@ -393,12 +392,8 @@
           <div class="container" id="founder">
                <div class="row">
 
-                    <div class="col-md-6 col-sm-12">
-                         <div class="testimonial-image" role="img" aria-label="{{founder_photo_label}}"></div>
-                    </div>
-
-                    <div class="col-md-6 col-sm-12">
-                         <div class="testimonial-connect">
+                    <div class="col-md-12 col-sm-12">
+                         <div class="testimonial-connect founder-wide">
 
                               <div class="section-title">
                                    <h1>{{founder_title}}</h1>
