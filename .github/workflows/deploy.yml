@@ -21,6 +21,15 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      # Generates dist/ (English at /, Spanish at /es/) from src/. Fails if a
+      # translation is missing, so a broken build never reaches S3.
+      - name: Build site
+        run: node build.mjs
+
       - name: Configure AWS credentials
         uses: aws-actions/configure-aws-credentials@v4
         with:
@@ -31,23 +40,14 @@ jobs:
         env:
           BUCKET: ${{ vars.S3_BUCKET }}
         run: |
-          # Files in the repo that are not part of the website. They go last in
-          # each command because later filters win (keeps excluded files out).
-          not_site=(
-            --exclude ".git/*" --exclude ".github/*"
-            --exclude "*.DS_Store"
-            --exclude "README.md" --exclude "LICENSE"
-            --exclude ".gitignore" --exclude ".gitattributes"
-          )
-
           # HTML changes often, so browsers re-check it after 5 minutes.
-          aws s3 sync . "s3://$BUCKET" --delete \
-            --exclude "*" --include "*.html" "${not_site[@]}" \
+          aws s3 sync dist "s3://$BUCKET" --delete \
+            --exclude "*" --include "*.html" --include "sitemap.xml" \
             --cache-control "public, max-age=300"
 
           # CSS, JS, images and fonts can be cached for a day.
-          aws s3 sync . "s3://$BUCKET" --delete \
-            --exclude "*.html" "${not_site[@]}" \
+          aws s3 sync dist "s3://$BUCKET" --delete \
+            --exclude "*.html" --exclude "sitemap.xml" \
             --cache-control "public, max-age=86400"
 
       - name: Invalidate CloudFront cache

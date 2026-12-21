@@ -41,7 +41,7 @@
 
     // SMOOTHSCROLL
     $(function() {
-      $('.custom-navbar a').on('click', function(event) {
+      $('.custom-navbar a[href^="#"], a.smoothScroll[href^="#"]').on('click', function(event) {
         var $anchor = $(this);
           $('html, body').stop().animate({
             scrollTop: $($anchor.attr('href')).offset().top - 49

@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="{{lang}}">
+
+<head>
+     <script>
+          // Send Spanish-speaking visitors from the default (English) page to the Spanish one,
+          // unless they already picked a language with the EN/ES switch. Runs first to minimize
+          // the flash of the wrong language. Only the default page redirects, so shared links
+          // to /es/ always open as sent, and crawlers (which report English) are never redirected.
+          (function () {
+               var page = '{{lang}}', other = '{{switch_lang}}';
+               if (page !== '{{default_lang}}') return;
+               var chosen = null;
+               try { chosen = localStorage.getItem('dw-lang'); } catch (e) { }
+               var preferred = ((navigator.languages && navigator.languages[0]) || navigator.language || '').toLowerCase();
+               var wanted = chosen || (preferred.split('-')[0] === other ? other : page);
+               if (wanted === other) {
+                    location.replace('{{switch_href}}' + location.search + location.hash);
+               }
+          })();
+     </script>
+
+     <!-- Google tag (gtag.js) -->
+     <script async src="https://www.googletagmanager.com/gtag/js?id=G-6YL3JNG924"></script>
+     <script>
+          window.dataLayer = window.dataLayer || [];
+          function gtag() { dataLayer.push(arguments); }
+          gtag('js', new Date());
+          gtag('config', 'G-6YL3JNG924');
+     </script>
+     <title>{{meta_title}}</title>
+     <meta charset="UTF-8">
+     <meta http-equiv="X-UA-Compatible" content="IE=Edge">
+     <meta name="description" content="{{meta_description}}">
+     <meta name="keywords" content="{{meta_keywords}}">
+     <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+
+     <link rel="canonical" href="{{url_self}}">
+     <link rel="alternate" hreflang="en" href="{{url_en}}">
+     <link rel="alternate" hreflang="es" href="{{url_es}}">
+     <link rel="alternate" hreflang="x-default" href="{{url_en}}">
+
+     <link rel="icon" href="{{base}}favicon.ico">
+     <link rel="stylesheet" href="{{base}}css/bootstrap.min.css">
+     <link rel="stylesheet" href="{{base}}css/owl.carousel.css">
+     <link rel="stylesheet" href="{{base}}css/owl.theme.default.min.css">
+     <link rel="stylesheet" href="{{base}}css/font-awesome.min.css">
+
+     <!-- MAIN CSS -->
+     <link rel="stylesheet" href="{{base}}css/tooplate-style.css">
+
+</head>
+
+<body>
+
+     <!-- PRE LOADER -->
+     <section class="preloader">
+          <div class="spinner">
+
+               <span class="spinner-rotate"></span>
+
+          </div>
+     </section>
+
+
+     <!-- MENU -->
+     <section class="navbar custom-navbar navbar-fixed-top" role="navigation">
+          <div class="container">
+
+               <div class="navbar-header">
+                    <button class="navbar-toggle" data-toggle="collapse" data-target=".navbar-collapse">
+                         <span class="icon icon-bar"></span>
+                         <span class="icon icon-bar"></span>
+                         <span class="icon icon-bar"></span>
+                    </button>
+
+                    <a href="{{home_href}}" class="navbar-brand">DelrioWorks</a>
+               </div>
+
+               <!-- MENU LINKS -->
+               <div class="collapse navbar-collapse">
+                    <ul class="nav navbar-nav">
+                         <li><a href="#feature" class="smoothScroll">{{nav_services}}</a></li>
+                         <li><a href="#process" class="smoothScroll">{{nav_process}}</a></li>
+                         <li><a href="#clients" class="smoothScroll">{{nav_clients}}</a></li>
+                         <li><a href="#founder" class="smoothScroll">{{nav_founder}}</a></li>
+                         <li><a href="#contact" class="smoothScroll">{{nav_contact}}</a></li>
+                    </ul>
+                    <ul class="nav navbar-nav navbar-right">
+                         <li class="nav-email"><a href="mailto:info@delrioworks.com"><span>info@delrioworks.com</span></a></li>
+                         <li><a href="{{switch_href}}" hreflang="{{switch_lang}}" lang="{{switch_lang}}"
+                                   class="lang-switch" title="{{switch_title}}">{{switch_label}}</a></li>
+                    </ul>
+               </div>
+
+          </div>
+     </section>
+
+
+     <!-- HOME -->
+     <section id="home" data-stellar-background-ratio="0.5">
+          <div class="overlay"></div>
+          <div class="container">
+               <div class="row">
+
+                    <div class="col-md-offset-2 col-md-8 col-sm-12">
+                         <div class="home-info">
+                              <h3>{{hero_kicker}}</h3>
+                              <h1>{{hero_title}}</h1>
+                              <div class="home-actions">
+                                   <a href="#contact" class="section-btn smoothScroll">{{hero_cta_primary}}</a>
+                                   <a href="#feature" class="section-btn section-btn-outline smoothScroll">{{hero_cta_secondary}}</a>
+                              </div>
+                         </div>
+                    </div>
+
+               </div>
+          </div>
+     </section>
+
+
+     <!-- SERVICES -->
+     <section id="feature" data-stellar-background-ratio="0.5">
+          <div class="container">
+               <div class="row">
+
+                    <div class="col-md-12 col-sm-12">
+                         <div class="section-title">
+                              <h1>{{services_title}}</h1>
+                         </div>
+                    </div>
+
+                    <div class="col-md-6 col-sm-6">
+                         <ul class="nav nav-tabs" role="tablist">
+                              <li class="active"><a href="#tab01" aria-controls="tab01" role="tab"
+                                        data-toggle="tab">{{services_tab_cloud}}</a></li>
+
+                              <li><a href="#tab02" aria-controls="tab02" role="tab" data-toggle="tab">{{services_tab_devops}}</a></li>
+
+                              <li><a href="#tab03" aria-controls="tab03" role="tab" data-toggle="tab">{{services_tab_network}}</a></li>
+                         </ul>
+
+                         <div class="tab-content">
+                              <div class="tab-pane active" id="tab01" role="tabpanel">
+                                   <div class="tab-pane-item">
+                                        <h2>{{svc_migration_title}}</h2>
+                                        <p>{{svc_migration_text}}</p>
+                                   </div>
+                                   <div class="tab-pane-item">
+                                        <h2>{{svc_cost_title}}</h2>
+                                        <p>{{svc_cost_text}}</p>
+                                   </div>
+                              </div>
+
+                              <div class="tab-pane" id="tab02" role="tabpanel">
+                                   <div class="tab-pane-item">
+                                        <h2>{{svc_iac_title}}</h2>
+                                        <p>{{svc_iac_text}}</p>
+                                   </div>
+                                   <div class="tab-pane-item">
+                                        <h2>{{svc_cicd_title}}</h2>
+                                        <p>{{svc_cicd_text}}</p>
+                                   </div>
+                              </div>
+
+                              <div class="tab-pane" id="tab03" role="tabpanel">
+                                   <div class="tab-pane-item">
+                                        <h2>{{svc_network_title}}</h2>
+                                        <p>{{svc_network_text}}</p>
+                                   </div>
+                                   <div class="tab-pane-item">
+                                        <h2>{{svc_security_title}}</h2>
+                                        <p>{{svc_security_text}}</p>
+                                   </div>
+                                   <div class="tab-pane-item">
+                                        <h2>{{svc_monitoring_title}}</h2>
+                                        <p>{{svc_monitoring_text}}</p>
+                                   </div>
+                              </div>
+
+                         </div>
+
+                    </div>
+
+                    <div class="col-md-6 col-sm-6">
+                         <div class="feature-image">
+                              <img src="{{base}}images/feature-mockup.webp" class="img-responsive" alt="">
+                         </div>
+                    </div>
+
+               </div>
+          </div>
+     </section>
+
+
+     <!-- HOW WE WORK -->
+     <section id="process" data-stellar-background-ratio="0.5">
+          <div class="container">
+               <div class="row">
+
+                    <div class="col-md-12 col-sm-12">
+                         <div class="section-title">
+                              <h1>{{process_title}}</h1>
+                              <p class="section-description">{{process_intro}}</p>
+                         </div>
+                    </div>
+
+                    <div class="col-md-4 col-sm-4">
+                         <div class="process-thumb">
+                              <span class="process-step">01</span>
+                              <h2>{{process_1_title}}</h2>
+                              <p>{{process_1_text}}</p>
+                         </div>
+                    </div>
+
+                    <div class="col-md-4 col-sm-4">
+                         <div class="process-thumb">
+                              <span class="process-step">02</span>
+                              <h2>{{process_2_title}}</h2>
+                              <p>{{process_2_text}}</p>
+                         </div>
+                    </div>
+
+                    <div class="col-md-4 col-sm-4">
+                         <div class="process-thumb">
+                              <span class="process-step">03</span>
+                              <h2>{{process_3_title}}</h2>
+                              <p>{{process_3_text}}</p>
+                         </div>
+                    </div>
+
+               </div>
+          </div>
+     </section>
+
+
+     <!-- CLIENTS -->
+     <section id="clients" data-stellar-background-ratio="0.5">
+          <div class="container">
+               <div class="row">
+
+                    <div class="col-md-12 col-sm-12">
+                         <div class="section-title">
+                              <h1>{{clients_title}}</h1>
+                         </div>
+                    </div>
+
+                    <div class="col-md-12 col-sm-12">
+                         <div class="clients-marquee">
+                         <div class="clients-track">
+                              <div class="client-item">
+                                   <img src="{{base}}images/companies/anios.png" class="img-responsive client-logo" alt="Anios">
+                              </div>
+                              <div class="client-item">
+                                   <img src="{{base}}images/companies/distrisan.jpg" class="img-responsive client-logo"
+                                        alt="Distrisan">
+                              </div>
+                              <div class="client-item">
+                                   <img src="{{base}}images/companies/fabricapenarol.webp" class="img-responsive client-logo"
+                                        alt="Fabrica Penarol">
+                              </div>
+                              <div class="client-item">
+                                   <img src="{{base}}images/companies/mitra.png" class="img-responsive client-logo" alt="Mitra">
+                              </div>
+                              <div class="client-item">
+                                   <img src="{{base}}images/companies/ramalir.png" class="img-responsive client-logo"
+                                        alt="Ramalir">
+                              </div>
+                              <div class="client-item">
+                                   <img src="{{base}}images/companies/testa.jpg" class="img-responsive client-logo" alt="Testa">
+                              </div>
+                              <div class="client-item">
+                                   <img src="{{base}}images/companies/traveller.jpg" class="img-responsive client-logo"
+                                        alt="Traveller">
+                              </div>
+                              <div class="client-item">
+                                   <img src="{{base}}images/companies/vientosur.png" class="img-responsive client-logo"
+                                        alt="Viento Sur">
+                              </div>
+                              <div class="client-item">
+                                   <img src="{{base}}images/companies/infinit.svg" class="img-responsive client-logo"
+                                        alt="Infinit">
+                              </div>
+                              <div class="client-item">
+                                   <img src="{{base}}images/companies/davinci.png" class="img-responsive client-logo"
+                                        alt="Davinci">
+                              </div>
+                              <div class="client-item">
+                                   <img src="{{base}}images/companies/rivernold.png" class="img-responsive client-logo"
+                                        alt="RiverNold">
+                              </div>
+                              <div class="client-item">
+                                   <img src="{{base}}images/companies/pampero.svg" class="img-responsive client-logo"
+                                        alt="Pampero">
+                              </div>
+                              <div class="client-item">
+                                   <img src="{{base}}images/companies/keneplus.png" class="img-responsive client-logo"
+                                        alt="Keneplus">
+                              </div>
+                         </div>
+                         </div>
+                    </div>
+
+               </div>
+          </div>
+     </section>
+
+
+     <!-- TESTIMONIALS + FOUNDER -->
+     <section id="testimonial" data-stellar-background-ratio="0.5">
+          <div class="container">
+               <div class="row">
+
+                    <div class="col-md-12 col-sm-12">
+                         <div class="testimonial-info testimonial-wide">
+
+                              <div class="section-title">
+                                   <h1>{{testimonials_title}}</h1>
+                              </div>
+
+                              <div class="owl-carousel owl-theme">
+                                   <div class="item">
+                                        <h3>{{testimonial_javier}}</h3>
+                                        <div class="testimonial-item">
+                                             <h4>Javier, TEC Consultores</h4>
+                                        </div>
+                                   </div>
+
+                                   <div class="item">
+                                        <h3>{{testimonial_santiago}}</h3>
+                                        <div class="testimonial-item">
+                                             <h4>Santiago, ANEP</h4>
+                                        </div>
+                                   </div>
+
+                                   <div class="item">
+                                        <h3>{{testimonial_maria}}</h3>
+                                        <div class="testimonial-item">
+                                             <h4>Maria, IBNEY SA</h4>
+                                        </div>
+                                   </div>
+
+                                   <div class="item">
+                                        <h3>{{testimonial_melisa}}</h3>
+                                        <div class="testimonial-item">
+                                             <h4>Melisa, CGO Group</h4>
+                                        </div>
+                                   </div>
+
+                                   <div class="item">
+                                        <h3>{{testimonial_sudan}}</h3>
+                                        <div class="testimonial-item">
+                                             <h4>Sudan, B&amp;W LTD</h4>
+                                        </div>
+                                   </div>
+
+                                   <div class="item">
+                                        <h3>{{testimonial_alvaro}}</h3>
+                                        <div class="testimonial-item">
+                                             <h4>Alvaro, AT Soluciones Informaticas</h4>
+                                        </div>
+                                   </div>
+
+                                   <div class="item">
+                                        <h3>{{testimonial_cesar}}</h3>
+                                        <div class="testimonial-item">
+                                             <h4>Cesar, CreaTech</h4>
+                                        </div>
+                                   </div>
+
+                                   <div class="item">
+                                        <h3>{{testimonial_joseph}}</h3>
+                                        <div class="testimonial-item">
+                                             <h4>Joseph</h4>
+                                        </div>
+                                   </div>
+
+                                   <div class="item">
+                                        <h3>{{testimonial_juan}}</h3>
+                                        <div class="testimonial-item">
+                                             <h4>Juan</h4>
+                                        </div>
+                                   </div>
+
+                              </div>
+
+                         </div>
+                    </div>
+
+               </div>
+          </div>
+
+          <div class="container" id="founder">
+               <div class="row">
+
+                    <div class="col-md-6 col-sm-12">
+                         <div class="testimonial-image" role="img" aria-label="{{founder_photo_label}}"></div>
+                    </div>
+
+                    <div class="col-md-6 col-sm-12">
+                         <div class="testimonial-connect">
+
+                              <div class="section-title">
+                                   <h1>{{founder_title}}</h1>
+                              </div>
+                              <h3>{{founder_intro}}</h3>
+                              <h3>{{founder_quote}}</h3>
+                              <h3>{{founder_education}}</h3>
+
+                              <div class="founder-badges">
+                                   <a href="https://cp.certmetrics.com/amazon/en/public/verify/credential/d6dc5b40fdf440cf8165be62ac408656"
+                                        rel="nofollow" target="_blank"><img alt="AWS Certified Cloud Practitioner"
+                                             src="https://d1.awsstatic.com/training-and-certification/certification-badges/AWS-Certified-Cloud-Practitioner_badge.634f8a21af2e0e956ed8905a72366146ba22b74c.png"></a>
+                                   <a href="https://cp.certmetrics.com/amazon/en/public/verify/credential/d862f01e412048c2922c7d7274d45ea5"
+                                        rel="nofollow" target="_blank"><img alt="AWS Certified SysOps Administrator - Associate"
+                                             src="https://d1.awsstatic.com/training-and-certification/certification-badges/AWS-Certified-SysOps-Administrator-Associate_badge.c3586b02748654fb588633314dd66a1d6841893b.png"></a>
+                                   <a href="https://cp.certmetrics.com/amazon/en/public/verify/credential/571c876854b7477589313e8c8de5526e"
+                                        rel="nofollow" target="_blank"><img alt="AWS Certified Developer - Associate"
+                                             src="https://d1.awsstatic.com/training-and-certification/certification-badges/AWS-Certified-Developer-Associate_badge.5c083fa855fe82c1cf2d0c8b883c265ec72a17c0.png"></a>
+                                   <a href="https://www.credly.com/badges/4719ff60-2033-4e31-9816-286d2a371287/"
+                                        rel="nofollow" target="_blank"><img alt="HashiCorp Certified Terraform Associate"
+                                             src="{{base}}images/badges/terraform-associate.png"></a>
+                              </div>
+
+                              <div class="founder-links">
+                                   <a href="https://www.linkedin.com/in/alejandromartingarciadelrio/" target="_blank"
+                                        aria-label="{{founder_linkedin_label}}"><img src="{{base}}images/linkedin-profile.webp"
+                                             alt="LinkedIn"></a>
+                                   <a href="https://github.com/alegarciadelrio" target="_blank"
+                                        aria-label="{{founder_github_label}}"><img src="{{base}}images/github-profile.png"
+                                             alt="GitHub"></a>
+                                   <a href="https://segunale.blogspot.com" target="_blank"
+                                        aria-label="{{founder_blog_label}}"><img src="{{base}}images/blogspot-profile.webp"
+                                             alt="Blog"></a>
+                              </div>
+
+                         </div>
+                    </div>
+
+               </div>
+          </div>
+     </section>
+
+
+     <!-- CONTACT -->
+     <section id="contact" data-stellar-background-ratio="0.5">
+          <div class="container">
+               <div class="row">
+
+                    <div class="col-md-offset-1 col-md-10 col-sm-12">
+                         <form id="contact-form" role="form" data-subject="{{contact_mail_subject}}">
+                              <div class="section-title">
+                                   <h1>{{contact_title}}</h1>
+                                   <p class="section-description">{{contact_intro}}
+                                        <a href="mailto:info@delrioworks.com">info@delrioworks.com</a>.</p>
+                              </div>
+
+                              <div class="col-md-4 col-sm-4">
+                                   <input type="text" class="form-control" placeholder="{{contact_name}}" name="name"
+                                        required="">
+                              </div>
+                              <div class="col-md-4 col-sm-4">
+                                   <input type="text" class="form-control" placeholder="{{contact_company}}" name="company">
+                              </div>
+                              <div class="col-md-4 col-sm-4">
+                                   <input type="submit" class="form-control" value="{{contact_send}}">
+                              </div>
+                              <div class="col-md-12 col-sm-12">
+                                   <textarea class="form-control" rows="8" placeholder="{{contact_message}}"
+                                        name="message" required=""></textarea>
+                              </div>
+                         </form>
+                    </div>
+
+               </div>
+          </div>
+     </section>
+
+
+     <!-- FOOTER -->
+     <footer id="footer" data-stellar-background-ratio="0.5">
+          <div class="container">
+               <div class="row">
+
+                    <div class="copyright-text col-md-12 col-sm-12">
+                         <div class="col-md-6 col-sm-6">
+                              <p>Copyright &copy; <span id="year">{{year}}</span> DelrioWorks SAS</p>
+                         </div>
+                         <div class="col-md-6 col-sm-6">
+                              <ul class="social-icon">
+                                   <li><a href="https://www.linkedin.com/in/alejandromartingarciadelrio/"
+                                             class="fa fa-linkedin" target="_blank" aria-label="LinkedIn"></a></li>
+                                   <li><a href="https://github.com/alegarciadelrio" class="fa fa-github"
+                                             target="_blank" aria-label="GitHub"></a></li>
+                                   <li><a href="mailto:info@delrioworks.com" class="fa fa-envelope"
+                                             aria-label="Email"></a></li>
+                              </ul>
+                         </div>
+                    </div>
+
+               </div>
+          </div>
+     </footer>
+
+
+     <!-- SCRIPTS -->
+     <script src="{{base}}js/jquery.js"></script>
+     <script src="{{base}}js/bootstrap.min.js"></script>
+     <script src="{{base}}js/jquery.stellar.min.js"></script>
+     <script src="{{base}}js/owl.carousel.min.js"></script>
+     <script src="{{base}}js/smoothscroll.js"></script>
+     <script src="{{base}}js/custom.js"></script>
+
+     <script>
+          $(document).ready(function () {
+               // Duplicate client logos so the marquee loops seamlessly
+               const clientsTrack = $('.clients-track');
+               clientsTrack.children().clone().attr('aria-hidden', 'true').appendTo(clientsTrack);
+
+               $('#year').text(new Date().getFullYear());
+
+               // Remember a language picked with the EN/ES switch so it is never auto-overridden
+               $('.lang-switch').on('click', function () {
+                    try { localStorage.setItem('dw-lang', $(this).attr('hreflang')); } catch (e) { }
+               });
+
+               // No backend yet: open the visitor's email client with the message pre-filled
+               $('#contact-form').on('submit', function (event) {
+                    event.preventDefault();
+                    const fields = this.elements;
+                    const name = fields.name.value.trim();
+                    const company = fields.company.value.trim();
+                    const subject = $(this).data('subject') + ' ' + name + (company ? ' (' + company + ')' : '');
+                    const body = fields.message.value.trim() + '\n\n' + name + (company ? '\n' + company : '');
+                    window.location.href = 'mailto:info@delrioworks.com?subject=' +
+                         encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+               });
+          });
+     </script>
+
+</body>
+
+</html>

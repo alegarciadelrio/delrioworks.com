@@ -90,71 +90,44 @@ http://www.tooplate.com/view/2106-soft-landing
     text-align: center;
   }
 
-  /* CampoVision Gallery */
-  .campovision-gallery {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-    gap: 30px;
-    margin: 40px 0;
-    padding: 0 20px;
-  }
-
-  .gallery-item {
-    text-align: center;
-    background: white;
-    border-radius: 10px;
-    overflow: hidden;
-    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
-    transition: transform 0.3s ease;
-  }
-
-  .gallery-item:hover {
-    transform: translateY(-5px);
-  }
-
-  .gallery-item img {
-    width: 100%;
-    height: auto;
-    object-fit: cover;
-    aspect-ratio: 16/9;
-  }
-
-  .gallery-caption {
-    padding: 15px;
-    color: #666;
-    font-size: 14px;
-    font-weight: 500;
-  }
-
-  .gallery-item img {
-    width: 100%;
-    border-radius: 10px;
-    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
-    transition: transform 0.3s ease;
-  }
-
-  .gallery-item:hover img {
-    transform: scale(1.02);
-  }
-
-  .gallery-caption {
-    margin-top: 15px;
-    color: #666;
-    font-size: 14px;
-    font-weight: 500;
-  }
-
   section {
     position: relative;
     padding: 100px 0;
   }
 
   /* Clients Section */
-  .clients-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-    gap: 30px;
+  .clients-marquee {
+    overflow: hidden;
     padding: 30px 0;
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+    mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+  }
+
+  .clients-track {
+    display: flex;
+    width: max-content;
+    animation: clients-scroll 40s linear infinite;
+  }
+
+  .clients-marquee:hover .clients-track {
+    animation-play-state: paused;
+  }
+
+  @keyframes clients-scroll {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .clients-track {
+      animation: none;
+      flex-wrap: wrap;
+      justify-content: center;
+      width: auto;
+    }
+    .clients-track .client-item[aria-hidden="true"] {
+      display: none;
+    }
   }
 
   .client-item {
@@ -168,6 +141,8 @@ http://www.tooplate.com/view/2106-soft-landing
     align-items: center;
     justify-content: center;
     min-height: 120px;
+    flex: 0 0 180px;
+    margin: 5px 30px 5px 0;
   }
 
   .client-item:hover {
@@ -208,41 +183,6 @@ http://www.tooplate.com/view/2106-soft-landing
     height: 100%;
   }
 
-  .online-form {
-    position: relative;
-  }
-
-  .online-form .form-control {
-    border-color: #f0f0f0;
-    display: inline-block;
-    vertical-align: top;
-    border-radius: 50px;
-    box-shadow: none;
-    height: 50px;
-    margin-right: 0.5em;
-    padding-left: 15px;
-  }
-
-  .online-form input[type="email"] {
-    width: 60%;
-  }
-
-  .online-form button {
-    background: #29ca8e;
-    border: 0;
-    color: #ffffff;
-    position: absolute;
-    right: 6em;
-    width: 25%;
-  }
-
-  .online-form button:hover {
-    background: #202020;
-    color: #ffffff;
-  }
-
-
-
   /*---------------------------------------
      BUTTONS               
   -----------------------------------------*/
@@ -262,6 +202,16 @@ http://www.tooplate.com/view/2106-soft-landing
   .section-btn:focus {
     background: #202020;
     color: #ffffff;
+  }
+
+  .section-btn-outline {
+    background: transparent;
+    border: 2px solid #ffffff;
+  }
+
+  .home-actions .section-btn {
+    display: inline-block;
+    margin: 0 8px 15px;
   }
 
 
@@ -338,15 +288,19 @@ http://www.tooplate.com/view/2106-soft-landing
   }
 
   .custom-navbar .navbar-nav {
-    margin-left: 6em;
+    margin-left: 3em;
+  }
+
+  .custom-navbar .navbar-right {
+    margin-left: 0;
   }
 
   .custom-navbar .nav li a {
     font-size: 16px;
     font-weight: normal;
     color: #f0f0f0;
-    padding-right: 22px;
-    padding-left: 22px;
+    padding-right: 16px;
+    padding-left: 16px;
   }
 
   .custom-navbar .nav li a:hover {
@@ -581,6 +535,7 @@ http://www.tooplate.com/view/2106-soft-landing
     background: #ffffff;
   }
 
+  #testimonial .col-md-12,
   #testimonial .col-md-6 {
     margin: 0;
     padding: 0;
@@ -642,7 +597,47 @@ http://www.tooplate.com/view/2106-soft-landing
   .testimonial-connect {
     background: #282828;
     padding: 60px;
-    height: 65vh;
+    min-height: 65vh;
+    height: 100%;
+  }
+
+  .testimonial-wide {
+    height: auto;
+    text-align: center;
+    padding: 80px 15%;
+  }
+
+  #founder .row {
+    display: flex;
+    flex-wrap: wrap;
+  }
+
+  #founder .testimonial-image {
+    height: 100%;
+    min-height: 65vh;
+  }
+
+  .founder-badges {
+    margin: 25px 0;
+  }
+
+  .founder-badges img {
+    width: 90px;
+    margin: 0 10px 10px 0;
+  }
+
+  .founder-links img {
+    height: 40px;
+    margin-right: 10px;
+  }
+
+  @media (max-width: 991px) {
+    #founder .row > div {
+      width: 100%;
+    }
+    .testimonial-wide {
+      padding: 40px 20px;
+    }
   }
 
   .testimonial-connect h3 {
@@ -661,59 +656,37 @@ http://www.tooplate.com/view/2106-soft-landing
   -----------------------------------------*/
 
   #about .section-title,
-  #pricing .section-title {
+  #clients .section-title,
+  #process .section-title {
     text-align: center;
   }
 
-  #pricing .col-md-4 {
-    margin: 0;
-    padding: 0;
+  #process {
+    background: #f9f9f9;
   }
 
-  #pricing .col-md-4:last-child .pricing-thumb {
-    border-right: 0;
-  }
-
-  .pricing-thumb {
+  .process-thumb {
     background: #ffffff;
-    border-right: 2px solid #f0f0f0;
-    padding: 20px 40px;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+    padding: 40px 30px;
+    margin-bottom: 30px;
+    min-height: 240px;
   }
 
-  .pricing-title {
-    padding-bottom: 5px;
+  .process-step {
+    color: #29ca8e;
+    font-size: 32px;
+    font-weight: bold;
   }
 
-  .pricing-info {
-    border-top: 2px solid #f0f0f0;
-    border-bottom: 2px solid #f0f0f0;
+  .process-thumb h2 {
+    margin: 10px 0 15px;
   }
 
-  .pricing-info,
-  .pricing-bottom {
-    padding: 20px 0;
-  }
-
-  .pricing-info p {
+  .process-thumb p {
     font-size: 16px;
   }
-
-  .pricing-bottom {
-    position: relative;
-  }
-
-  .pricing-bottom span {
-    font-size: 20px;
-  }
-
-  .pricing-btn {
-    position: absolute;
-    top: 15px;
-    right: 0;
-    display: inline-block;
-  }
-
-
 
   /*---------------------------------------
       CONTACT             
@@ -811,7 +784,7 @@ http://www.tooplate.com/view/2106-soft-landing
   @media only screen and (max-width: 1200px) {
 
     .custom-navbar .navbar-nav {
-      margin-left: 3em;
+      margin-left: 1em;
     }
 
     .home-info {
@@ -845,7 +818,7 @@ http://www.tooplate.com/view/2106-soft-landing
       bottom: -24em;
     }
 
-    .pricing-thumb {
+    .process-thumb {
       margin-bottom: 30px;
     }
 
@@ -926,21 +899,6 @@ http://www.tooplate.com/view/2106-soft-landing
 
   @media screen and (max-width: 480px) {
 
-    .online-form input[type="email"],
-    .online-form .form-control {
-      width: 85%;
-    }
-
-    .online-form .form-control {
-      display: block;
-      margin: 20px auto;
-    }
-
-    .online-form button {
-      position: relative;
-      right: 0;
-    }
-
     .testimonial-image,
     .testimonial-info,
     .testimonial-connect {
@@ -951,5 +909,18 @@ http://www.tooplate.com/view/2106-soft-landing
 
     .testimonial-image {
       margin-bottom: 20px;
+    }
+  }
+
+  /* Language switch in the menu */
+  .custom-navbar .nav li a.lang-switch {
+    font-weight: bold;
+    letter-spacing: 1px;
+  }
+
+  /* Not enough room for the email in the menu on medium screens; it is still in Contact and the footer */
+  @media (min-width: 768px) and (max-width: 1199px) {
+    .custom-navbar .nav-email {
+      display: none;
     }
   }
