@@ -665,10 +665,9 @@ http://www.tooplate.com/view/2106-soft-landing
     min-height: 240px;
   }
 
-  .process-step {
+  .process-icon {
     color: #29ca8e;
-    font-size: 32px;
-    font-weight: bold;
+    font-size: 40px;
   }
 
   .process-thumb h2 {
