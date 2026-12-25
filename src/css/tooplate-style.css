@@ -445,10 +445,26 @@ http://www.tooplate.com/view/2106-soft-landing
     margin: 0 0 5px 0;
   }
 
-  .feature-image {
-    position: absolute;
-    bottom: -27em;
+  .services-diagram {
+    margin-top: 20px;
   }
+
+  .services-diagram svg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .services-diagram text { fill: #292E49; }
+  .services-diagram .dw-label { font-size: 22px; font-weight: 700; }
+  .services-diagram .dw-sub { font-size: 14px; fill: #536976; }
+  .services-diagram .dw-brand { font-size: 24px; font-weight: 700; }
+  .services-diagram .dw-center { font-size: 11px; fill: #536976; }
+  .services-diagram .dw-ring { font-size: 12px; font-weight: 600; letter-spacing: 2.5px; fill: #ffffff; }
+  .services-diagram .dw-step { font-size: 11px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; fill: #536976; }
+  .services-diagram .dw-node-ring { fill: none; stroke: #6f9fc8; stroke-width: 1.5; }
+  .services-diagram .dw-node-fill { fill: #536976; stroke: #ffffff; stroke-width: 3; }
+  .services-diagram .dw-icon { fill: none; stroke: #ffffff; stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; }
 
 
 
@@ -789,10 +805,6 @@ http://www.tooplate.com/view/2106-soft-landing
       margin-right: 20px;
     }
 
-    .feature-image {
-      bottom: -24em;
-    }
-
     .process-thumb {
       margin-bottom: 30px;
     }
@@ -832,11 +844,6 @@ http://www.tooplate.com/view/2106-soft-landing
     .custom-navbar .nav li a,
     .top-nav-collapse .nav li a {
       color: #656565;
-    }
-
-    .feature-image {
-      position: relative;
-      bottom: 0;
     }
 
     #about .col-md-4:nth-child(3n) .team-thumb {

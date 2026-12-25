@@ -36,6 +36,17 @@
   "svc_offsite_title": "Your Data, Safe Off-Site",
   "svc_offsite_text": "Keep a copy of your critical data outside your office, so a hardware failure, theft or ransomware attack doesn't stop your business.",
 
+  "diagram_title": "DelrioWorks: one partner for AWS cloud migrations, networks, and compute and storage, backed by advisory and consulting, working in three steps: assess, build, and hand off or operate.",
+  "diagram_ring": "ONE PARTNER, END TO END",
+  "diagram_center": "Infrastructure partner",
+  "diagram_cloud_sub": "Migrations",
+  "diagram_network_sub": "MikroTik · UniFi",
+  "diagram_compute_1": "Compute &",
+  "diagram_compute_2": "Storage",
+  "diagram_storage_sub": "Our own datacenter",
+  "diagram_advisory_1": "Advisory &",
+  "diagram_advisory_2": "consulting",
+
   "process_title": "How we work",
   "process_intro": "A clear, step-by-step process, from the first call to a stable, documented platform.",
   "process_1_title": "Assess",

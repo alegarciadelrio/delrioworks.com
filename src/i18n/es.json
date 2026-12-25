@@ -36,6 +36,17 @@
   "svc_offsite_title": "Sus datos, seguros fuera de la oficina",
   "svc_offsite_text": "Mantenga una copia de sus datos críticos fuera de su oficina, para que una falla de hardware, un robo o un ataque de ransomware no detengan su negocio.",
 
+  "diagram_title": "DelrioWorks: un solo socio para migraciones a AWS cloud, redes, y cómputo y almacenamiento, con asesoramiento y consultoría, trabajando en tres pasos: evaluar, construir, y entregar u operar.",
+  "diagram_ring": "UN SOLO SOCIO, DE PUNTA A PUNTA",
+  "diagram_center": "Socio en infraestructura",
+  "diagram_cloud_sub": "Migraciones",
+  "diagram_network_sub": "MikroTik · UniFi",
+  "diagram_compute_1": "Cómputo y",
+  "diagram_compute_2": "almacenamiento",
+  "diagram_storage_sub": "Datacenter propio",
+  "diagram_advisory_1": "Asesoramiento",
+  "diagram_advisory_2": "y consultoría",
+
   "process_title": "Cómo trabajamos",
   "process_intro": "Un proceso claro, paso a paso, desde la primera llamada hasta una plataforma estable y documentada.",
   "process_1_title": "Evaluar",

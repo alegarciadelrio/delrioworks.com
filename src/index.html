@@ -182,8 +182,80 @@
                     </div>
 
                     <div class="col-md-6 col-sm-6">
-                         <div class="feature-image">
-                              <img src="{{base}}images/feature-mockup.webp" class="img-responsive" alt="">
+                         <div class="services-diagram">
+                              <svg viewBox="0 30 790 500" role="img" aria-label="{{diagram_title}}">
+                                   <defs>
+                                        <path id="dw-ring-top" d="M 221,280 A 129,129 0 0 1 479,280" />
+                                        <path id="dw-steps-top" d="M 253,280 A 97,97 0 0 1 447,280" />
+                                        <path id="dw-steps-bottom" d="M 244,280 A 106,106 0 0 0 456,280" />
+                                   </defs>
+
+                                   <!-- Advisory, bracketing the whole offer -->
+                                   <g class="dw-advisory">
+                                        <g transform="translate(125,222)" fill="#292E49">
+                                             <circle cx="0" cy="-14" r="10" />
+                                             <path d="M-18,18 a18,16 0 0 1 36,0 z" />
+                                        </g>
+                                        <text x="154" y="272" text-anchor="end" class="dw-label">{{diagram_advisory_1}}</text>
+                                        <text x="154" y="298" text-anchor="end" class="dw-label">{{diagram_advisory_2}}</text>
+                                        <circle cx="166" cy="285" r="3.5" fill="#292E49" />
+                                        <path d="M166,285 H185 M197,150 H185 V410 H197" fill="none" stroke="#292E49" stroke-width="1.5" stroke-dasharray="6 5" />
+                                   </g>
+
+                                   <!-- Connectors to the services -->
+                                   <g stroke="#292E49" stroke-width="1.5" fill="#292E49">
+                                        <line x1="446.4" y1="165.1" x2="472.2" y2="134.4" />
+                                        <line x1="500" y1="280" x2="538" y2="280" />
+                                        <line x1="446.4" y1="394.9" x2="472.2" y2="425.6" />
+                                        <circle cx="446.4" cy="165.1" r="3.5" /><circle cx="500" cy="280" r="3.5" /><circle cx="446.4" cy="394.9" r="3.5" />
+                                   </g>
+
+                                   <!-- Hub: DelrioWorks and the assess / build / operate cycle -->
+                                   <circle cx="350" cy="280" r="150" fill="#292E49" />
+                                   <circle cx="350" cy="280" r="118" fill="#ffffff" />
+                                   <circle cx="350" cy="280" r="84" fill="#eef1f5" />
+                                   <text class="dw-ring"><textPath href="#dw-ring-top" startOffset="50%" text-anchor="middle">{{diagram_ring}}</textPath></text>
+                                   <circle cx="350" cy="280" r="90" fill="none" stroke="#6f9fc8" stroke-width="1.5" />
+                                   <g fill="#6f9fc8">
+                                        <path d="M-4,-5 L5,0 L-4,5 Z" transform="translate(350,190)" />
+                                        <path d="M-4,-5 L5,0 L-4,5 Z" transform="translate(433.4,313.7) rotate(112)" />
+                                        <path d="M-4,-5 L5,0 L-4,5 Z" transform="translate(267.1,315.2) rotate(247)" />
+                                   </g>
+                                   <text class="dw-step"><textPath href="#dw-steps-top" startOffset="25%" text-anchor="middle">{{process_1_title}}</textPath></text>
+                                   <text class="dw-step"><textPath href="#dw-steps-top" startOffset="75%" text-anchor="middle">{{process_2_title}}</textPath></text>
+                                   <text class="dw-step"><textPath href="#dw-steps-bottom" startOffset="50%" text-anchor="middle">{{process_3_title}}</textPath></text>
+                                   <text x="350" y="282" text-anchor="middle" class="dw-brand">DelrioWorks</text>
+                                   <text x="350" y="304" text-anchor="middle" class="dw-center">{{diagram_center}}</text>
+
+                                   <!-- Services -->
+                                   <g class="dw-node" transform="translate(504.3,96.1)">
+                                        <circle r="50" class="dw-node-ring" /><circle r="43" class="dw-node-fill" />
+                                        <path class="dw-icon" d="M-18,10 H16 A10,10 0 0 0 16,-10 A14,14 0 0 0 -10,-14 A12.7,12.7 0 0 0 -18,10 Z" />
+                                   </g>
+                                   <text x="568" y="92" class="dw-label">{{services_tab_cloud}}</text>
+                                   <text x="568" y="116" class="dw-sub">{{diagram_cloud_sub}}</text>
+
+                                   <g class="dw-node" transform="translate(590,280)">
+                                        <circle r="50" class="dw-node-ring" /><circle r="43" class="dw-node-fill" />
+                                        <g class="dw-icon">
+                                             <path d="M0,-12 L-14,12 M0,-12 L14,12 M-14,12 H14" />
+                                             <circle cx="0" cy="-12" r="5" fill="#536976" /><circle cx="-14" cy="12" r="5" fill="#536976" /><circle cx="14" cy="12" r="5" fill="#536976" />
+                                        </g>
+                                   </g>
+                                   <text x="654" y="276" class="dw-label">{{services_tab_network}}</text>
+                                   <text x="654" y="300" class="dw-sub">{{diagram_network_sub}}</text>
+
+                                   <g class="dw-node" transform="translate(504.3,463.9)">
+                                        <circle r="50" class="dw-node-ring" /><circle r="43" class="dw-node-fill" />
+                                        <g class="dw-icon">
+                                             <ellipse cx="0" cy="-12" rx="14" ry="5" />
+                                             <path d="M-14,-12 V12 A14,5 0 0 0 14,12 V-12 M-14,0 A14,5 0 0 0 14,0" />
+                                        </g>
+                                   </g>
+                                   <text x="568" y="448" class="dw-label">{{diagram_compute_1}}</text>
+                                   <text x="568" y="473" class="dw-label">{{diagram_compute_2}}</text>
+                                   <text x="568" y="496" class="dw-sub">{{diagram_storage_sub}}</text>
+                              </svg>
                          </div>
                     </div>
 
