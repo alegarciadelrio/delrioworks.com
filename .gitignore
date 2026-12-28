@@ -1,2 +1,4 @@
 dist/
 node_modules/
+video/out/
+__pycache__/

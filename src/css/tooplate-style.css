@@ -394,6 +394,56 @@ http://www.tooplate.com/view/2106-soft-landing
 
 
   /*---------------------------------------
+      VIDEO              
+  -----------------------------------------*/
+
+  #video {
+    background-color: #292E49;
+    background-image: linear-gradient(to right, #292E49, #536976);
+    padding: 60px 0;
+  }
+
+  #video h1 {
+    color: #ffffff;
+  }
+
+  #video .section-description {
+    color: #f0f0f0;
+  }
+
+  #video .section-title {
+    text-align: center;
+  }
+
+  /* Text beside the video on desktop, above it on smaller screens. */
+  @media (min-width: 992px) {
+    .video-row {
+      display: flex;
+      align-items: center;
+    }
+
+    #video .section-title {
+      padding-bottom: 0;
+    }
+
+    #video .section-title,
+    #video .section-description {
+      text-align: left;
+    }
+  }
+
+  .promo-video {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    background: #292E49;
+    border-radius: 8px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.35);
+  }
+
+
+  /*---------------------------------------
       FEATURE              
   -----------------------------------------*/
 

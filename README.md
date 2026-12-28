@@ -11,6 +11,7 @@ The site is one page template plus one text file per language:
 | `src/index.html` | Page template. Text is written as `{{key}}` placeholders. |
 | `src/i18n/en.json`, `src/i18n/es.json` | The text for each language, under the same keys. |
 | `src/css`, `src/js`, `src/images`, `src/fonts` | Assets, shared by both languages. |
+| `src/videos` | The home page video and its preview image, one per language. Made with `video/`. |
 | `build.mjs` | Generates `dist/` from `src/`. Node only, no dependencies. |
 
 ```sh
